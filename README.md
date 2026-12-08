@@ -21,9 +21,9 @@
 
 <!-- videos:start -->
 <p align="center">
-<a href="https://www.youtube.com/watch?v=J5KtbeMcJk4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-1-dark.svg"><img src="assets/video-1-light.svg" width="32%" alt="Is this text a scam ? Full story here #gaming"></picture></a>
-<a href="https://www.youtube.com/watch?v=J2eMCmyDSi0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-2-dark.svg"><img src="assets/video-2-light.svg" width="32%" alt="We built a 24 Doors Advent Calendar in one day (Every step)"></picture></a>
-<a href="https://www.youtube.com/watch?v=Uz2k5-SyAIQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-3-dark.svg"><img src="assets/video-3-light.svg" width="32%" alt="Gaming anecdote Pokemon extract : Missing N°"></picture></a>
+<a href="https://www.youtube.com/watch?v=aJI2S1hNRyc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-1-dark.svg"><img src="assets/video-1-light.svg" width="32%" alt="How a free product gets found on Google and in chatbot answers part .1"></picture></a>
+<a href="https://www.youtube.com/watch?v=J5KtbeMcJk4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-2-dark.svg"><img src="assets/video-2-light.svg" width="32%" alt="Is this text a scam ? Full story here #gaming"></picture></a>
+<a href="https://www.youtube.com/watch?v=J2eMCmyDSi0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-3-dark.svg"><img src="assets/video-3-light.svg" width="32%" alt="We built a 24 Doors Advent Calendar in one day (Every step)"></picture></a>
 </p>
 <!-- videos:end -->
 
