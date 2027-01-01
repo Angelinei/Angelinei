@@ -422,7 +422,7 @@ def get(url, timeout=30):
 
 # The channel's presentation video stays first; the other cards follow the latest long-form uploads.
 # To lock it to an exact video, set PINNED_ID to its id (the part after "v=" in its link).
-PINNED_ID = os.environ.get("YT_PINNED_ID", "")
+PINNED_ID = os.environ.get("YT_PINNED_ID") or "W5xWdRqfqAY"  # Skillxgames presentation video
 PINNED_MATCH = re.compile(r"(\d{3})\W*free\W*games|trailer", re.I)
 PIN_CACHE = OUT / "pinned.json"
 
@@ -483,8 +483,11 @@ def fetch_videos(n=3):
     if not pinned and cached and (not PINNED_ID or cached["id"] == PINNED_ID):
         pinned = cached
     if not pinned and PINNED_ID:
-        meta = json.loads(get(f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={PINNED_ID}&format=json"))
-        pinned = {"id": PINNED_ID, "title": meta["title"], "date": "",
+        try:
+            title = json.loads(get(f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={PINNED_ID}&format=json"))["title"]
+        except Exception:
+            title = "SkillXGames : 289 Free Games That Train Real Skills"
+        pinned = {"id": PINNED_ID, "title": title, "date": "",
                   "url": f"https://www.youtube.com/watch?v={PINNED_ID}"}
     if pinned:
         pinned["thumb"] = thumb_b64(pinned["id"])
