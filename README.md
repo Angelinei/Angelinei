@@ -23,8 +23,9 @@
 
 <!-- videos:start -->
 <p align="center">
-<a href="https://www.youtube.com/watch?v=P7kZAKhlQiM"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-1-dark.svg"><img src="assets/video-1-light.svg" width="32%" alt="Fireplace Cozy Room - Extended version and #pixelart tribute"></picture></a>
-<a href="https://www.youtube.com/watch?v=J2eMCmyDSi0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-2-dark.svg"><img src="assets/video-2-light.svg" width="32%" alt="We built a 24 Doors Advent Calendar in one day (Every step)"></picture></a>
+<a href="https://www.youtube.com/watch?v=W5xWdRqfqAY"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-1-dark.svg"><img src="assets/video-1-light.svg" width="32%" alt="SkillXGames : 289 Free Games That Train Real Skills (Trailer)"></picture></a>
+<a href="https://www.youtube.com/watch?v=P7kZAKhlQiM"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-2-dark.svg"><img src="assets/video-2-light.svg" width="32%" alt="Fireplace Cozy Room - Extended version and #pixelart tribute"></picture></a>
+<a href="https://www.youtube.com/watch?v=J2eMCmyDSi0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/video-3-dark.svg"><img src="assets/video-3-light.svg" width="32%" alt="We built a 24 Doors Advent Calendar in one day (Every step)"></picture></a>
 </p>
 <!-- videos:end -->
 
