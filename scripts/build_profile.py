@@ -172,7 +172,7 @@ def whoami(t, mode):
         (" ", "Angéline Poitout: founder, learning designer, AI product builder.", t["ink"]),
         (" ", "I turn online content into structured learning, and learning into games.", t["ink"]),
         ("$", "cat now.txt", t["mint"]),
-        (" ", "→ Shipping Skillxgames: 299 small games for sharp minds.", t["ink"]),
+        (" ", "→ Shipping Skillxgames: 289 small games for sharp minds.", t["ink"]),
         (" ", "→ Growing Skillxtube: AI-powered learning paths for the international EdTech market.", t["ink"]),
         ("$", "echo $MOTTO", t["mint"]),
         (" ", "Small games, sharp minds. Learning should feel like play.", t["pink"]),
@@ -192,10 +192,10 @@ def whoami(t, mode):
 # ---------------------------------------------------------------- project cards
 PROJECTS = [
     ("skillxgames", "Skillxgames", "Retro arcade edutainment", [
-        "299 small games for sharp minds",
+        "289 small games for sharp minds",
         "A community, a feed, records for everything",
         "Adopt a pixel dragon, keep it alive by learning",
-    ], ["299 GAMES", "ARCADE", "LIVE"], "pink"),
+    ], ["289 GAMES", "ARCADE", "LIVE"], "pink"),
     ("skillxtube", "Skillxtube", "AI-powered learning ecosystem", [
         "Turns online content into learning paths",
         "Built for the international EdTech market",
@@ -232,6 +232,30 @@ BACKGROUND = [
     ("Learning Consultant / Instructional Designer", "Freelance", "Learning design, curriculum development, assessment, EdTech consulting."),
     ("Digital Product & Communication", "EdTech · startups · institutions", "Digital products, content, marketing and project management."),
 ]
+
+
+# ---------------------------------------------------------------- open-source arcade
+ARCADE_URL = "https://angelinei.github.io/skillxgames-mini-arcade/"
+
+
+def arcade_card(t, mode):
+    w, h = 1200, 210
+    b = [f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20" fill="{t["panel"]}" stroke="{t["line"]}" stroke-width="2"/>',
+         f'<rect x="34" y="1" width="{w-68}" height="8" rx="4" fill="{t["mint"]}"/>']
+    b.append(f'<rect x="34" y="40" width="134" height="30" rx="6" fill="{t["mint"]}"/>')
+    b.append(text(101, 60, "OPEN SOURCE", 13, "#1B1433", MONO, 800, "middle"))
+    b.append(text(34, 112, "Skillxgames Mini Arcade", 34, t["ink"], SANS, 800))
+    b.append(text(34, 146, "4 tiny browser games for sharp minds · free, no sign-up, MIT", 18, t["muted"]))
+    x = 34
+    for c, a in [("MATH BLITZ", t["mint"]), ("MEMORY GRID", t["violet"]), ("COLOR CLASH", t["pink"]), ("PATTERN HUNTER", t["yellow"])]:
+        cw = 26 + len(c) * 9
+        b.append(f'<rect x="{x}" y="164" width="{cw}" height="28" rx="14" fill="none" stroke="{a}" stroke-width="2"/>')
+        b.append(text(x + cw / 2, 183, c, 12, a, MONO, 700, "middle"))
+        x += cw + 10
+    b.append(f'<rect x="{w - 330}" y="128" width="160" height="48" rx="12" fill="{t["pink"]}"/>')
+    b.append(text(w - 250, 159, "▶ PLAY NOW", 16, "#FFFFFF", MONO, 800, "middle"))
+    b.append(mascot(w - 150, 24, 165))
+    write(f"card-arcade-{mode}.svg", svg(w, h, "".join(b), "Skillxgames Mini Arcade: 4 open-source browser games"))
 
 
 def background(t, mode):
@@ -395,8 +419,38 @@ def get(url, timeout=30):
         return r.read()
 
 
+# The channel's presentation video stays first; the other cards follow the latest long-form uploads.
+# To lock it to an exact video, set PINNED_ID to its id (the part after "v=" in its link).
+PINNED_ID = os.environ.get("YT_PINNED_ID", "")
+PINNED_MATCH = "289 Free Games"
+PIN_CACHE = OUT / "pinned.json"
+
+
+def thumb_b64(vid):
+    return base64.b64encode(get(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg")).decode()
+
+
+def is_short(vid, link):
+    if "/shorts/" in link:
+        return True
+    try:  # a Short answers 200 on /shorts/<id>; a regular video redirects to /watch
+        req = urllib.request.Request(f"https://www.youtube.com/shorts/{vid}", method="HEAD", headers=UA)
+        opener = urllib.request.build_opener(NoRedirect)
+        with opener.open(req, timeout=15) as r:
+            return r.status == 200
+    except urllib.error.HTTPError:
+        return False
+    except Exception:
+        return False
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def fetch_videos(n=3):
-    """Latest uploads from the channel's public RSS feed, thumbnails inlined."""
+    """Pinned presentation video + latest long-form uploads, thumbnails inlined."""
     cid = os.environ.get("YT_CHANNEL_ID")
     if not cid:
         page = get(YT_URL).decode("utf-8", "replace")
@@ -408,18 +462,41 @@ def fetch_videos(n=3):
         cid = m.group(1)
     feed = ET.fromstring(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-    videos = []
+    entries = []
     for e in feed.findall("a:entry", ns):
         vid = e.findtext("yt:videoId", namespaces=ns)
-        link = e.find("a:link", ns).get("href", f"https://www.youtube.com/watch?v={vid}")
-        if "/shorts/" in link:
-            continue  # keep the long-form videos for the cards
-        thumb = base64.b64encode(get(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg")).decode()
-        videos.append({"id": vid, "title": e.findtext("a:title", namespaces=ns),
-                       "date": e.findtext("a:published", namespaces=ns)[:10],
-                       "url": link, "thumb": thumb})
+        entries.append({"id": vid, "title": e.findtext("a:title", namespaces=ns),
+                        "date": e.findtext("a:published", namespaces=ns)[:10],
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "link": e.find("a:link", ns).get("href", "")})
+
+    # pinned video: exact id, else title match in the feed, else the last one found
+    cached = json.loads(PIN_CACHE.read_text(encoding="utf-8")) if PIN_CACHE.exists() else None
+    pinned = None
+    for e in entries:
+        if (PINNED_ID and e["id"] == PINNED_ID) or (not PINNED_ID and PINNED_MATCH.lower() in e["title"].lower()):
+            pinned = {k: e[k] for k in ("id", "title", "date", "url")}
+            break
+    if not pinned and cached and (not PINNED_ID or cached["id"] == PINNED_ID):
+        pinned = cached
+    if not pinned and PINNED_ID:
+        meta = json.loads(get(f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={PINNED_ID}&format=json"))
+        pinned = {"id": PINNED_ID, "title": meta["title"], "date": "",
+                  "url": f"https://www.youtube.com/watch?v={PINNED_ID}"}
+    if pinned:
+        pinned["thumb"] = thumb_b64(pinned["id"])
+        pinned["pinned"] = True
+        PIN_CACHE.write_text(json.dumps({k: pinned[k] for k in ("id", "title", "date", "url")}), encoding="utf-8")
+
+    videos = [pinned] if pinned else []
+    for e in entries:
         if len(videos) == n:
             break
+        if pinned and e["id"] == pinned["id"]:
+            continue
+        if is_short(e["id"], e["link"]):
+            continue  # the rotating cards show long-form videos only
+        videos.append({k: e[k] for k in ("id", "title", "date", "url")} | {"thumb": thumb_b64(e["id"])})
     return videos
 
 
@@ -445,7 +522,12 @@ def video_card(t, mode, i, v):
         b.append(f'<image x="{pad}" y="{pad}" width="{tw}" height="{th}" preserveAspectRatio="xMidYMid slice" '
                  f'clip-path="url(#c)" href="data:image/jpeg;base64,{v["thumb"]}"/>')
         title = v["title"]
-        meta = dt.date.fromisoformat(v["date"]).strftime("%d %b %Y").upper() + " · YOUTUBE"
+        if v.get("pinned"):
+            meta = "★ PINNED · YOUTUBE"
+            b.append(f'<rect x="{pad + 10}" y="{pad + 10}" width="96" height="28" rx="6" fill="{t["yellow"]}"/>')
+            b.append(text(pad + 58, pad + 29, "★ PINNED", 13, "#1B1433", MONO, 800, "middle"))
+        else:
+            meta = dt.date.fromisoformat(v["date"]).strftime("%d %b %Y").upper() + " · YOUTUBE"
     else:
         b.append(f'<rect x="{pad}" y="{pad}" width="{tw}" height="{th}" rx="12" fill="{t["bg"]}"/>')
         b.append(dot_grid(w, h, t["grid"]).replace('<rect width="380" height="340"',
@@ -501,6 +583,7 @@ def main():
         labels(t, mode)
         whoami(t, mode)
         projects(t, mode)
+        arcade_card(t, mode)
         background(t, mode)
         toolkit(t, mode)
         stats_card(t, mode, stats)

@@ -13,9 +13,11 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-building-dark.svg"><img src="assets/section-building-light.svg" width="100%" alt="What I'm building"></picture>
 
 <p align="center">
-<a href="https://skillxgames.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-skillxgames-dark.svg"><img src="assets/card-skillxgames-light.svg" width="49%" alt="Skillxgames: retro arcade edutainment, 299 small games for sharp minds"></picture></a>
+<a href="https://skillxgames.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-skillxgames-dark.svg"><img src="assets/card-skillxgames-light.svg" width="49%" alt="Skillxgames: retro arcade edutainment, 289 small games for sharp minds"></picture></a>
 <a href="https://skillxtube.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-skillxtube-dark.svg"><img src="assets/card-skillxtube-light.svg" width="49%" alt="Skillxtube: AI-powered learning ecosystem"></picture></a>
 </p>
+
+<a href="https://angelinei.github.io/skillxgames-mini-arcade/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-arcade-dark.svg"><img src="assets/card-arcade-light.svg" width="100%" alt="Skillxgames Mini Arcade: 4 open-source browser games, play now"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-videos-dark.svg"><img src="assets/section-videos-light.svg" width="100%" alt="Latest videos"></picture>
 
