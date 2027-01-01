@@ -15,6 +15,7 @@ import base64
 import json
 import re
 import textwrap
+import unicodedata
 import xml.etree.ElementTree as ET
 import os
 import urllib.request
@@ -245,9 +246,9 @@ def arcade_card(t, mode):
     b.append(f'<rect x="34" y="40" width="134" height="30" rx="6" fill="{t["mint"]}"/>')
     b.append(text(101, 60, "OPEN SOURCE", 13, "#1B1433", MONO, 800, "middle"))
     b.append(text(34, 112, "Skillxgames Mini Arcade", 34, t["ink"], SANS, 800))
-    b.append(text(34, 146, "4 tiny browser games for sharp minds · free, no sign-up, MIT", 18, t["muted"]))
+    b.append(text(34, 146, "Lite versions of real Skillxgames games · free in your browser, no sign-up", 18, t["muted"]))
     x = 34
-    for c, a in [("MATH BLITZ", t["mint"]), ("MEMORY GRID", t["violet"]), ("COLOR CLASH", t["pink"]), ("PATTERN HUNTER", t["yellow"])]:
+    for c, a in [("★ COMPOUND CLIMB", t["mint"]), ("EMOJI DECODER", t["pink"]), ("SIDE HUSTLE SPRINT", t["yellow"]), ("MEMORY GRID", t["violet"])]:
         cw = 26 + len(c) * 9
         b.append(f'<rect x="{x}" y="164" width="{cw}" height="28" rx="14" fill="none" stroke="{a}" stroke-width="2"/>')
         b.append(text(x + cw / 2, 183, c, 12, a, MONO, 700, "middle"))
@@ -255,7 +256,7 @@ def arcade_card(t, mode):
     b.append(f'<rect x="{w - 330}" y="128" width="160" height="48" rx="12" fill="{t["pink"]}"/>')
     b.append(text(w - 250, 159, "▶ PLAY NOW", 16, "#FFFFFF", MONO, 800, "middle"))
     b.append(mascot(w - 150, 24, 165))
-    write(f"card-arcade-{mode}.svg", svg(w, h, "".join(b), "Skillxgames Mini Arcade: 4 open-source browser games"))
+    write(f"card-arcade-{mode}.svg", svg(w, h, "".join(b), "Skillxgames Mini Arcade: lite versions of Compound Climb, Emoji Decoder and Side Hustle Sprint"))
 
 
 def background(t, mode):
@@ -422,7 +423,7 @@ def get(url, timeout=30):
 # The channel's presentation video stays first; the other cards follow the latest long-form uploads.
 # To lock it to an exact video, set PINNED_ID to its id (the part after "v=" in its link).
 PINNED_ID = os.environ.get("YT_PINNED_ID", "")
-PINNED_MATCH = "289 Free Games"
+PINNED_MATCH = re.compile(r"(\d{3})\W*free\W*games|trailer", re.I)
 PIN_CACHE = OUT / "pinned.json"
 
 
@@ -470,11 +471,13 @@ def fetch_videos(n=3):
                         "url": f"https://www.youtube.com/watch?v={vid}",
                         "link": e.find("a:link", ns).get("href", "")})
 
+    print("feed:", " | ".join(f'{e["id"]} {e["title"]} ({e["link"].split("/")[3]})' for e in entries))
     # pinned video: exact id, else title match in the feed, else the last one found
     cached = json.loads(PIN_CACHE.read_text(encoding="utf-8")) if PIN_CACHE.exists() else None
     pinned = None
     for e in entries:
-        if (PINNED_ID and e["id"] == PINNED_ID) or (not PINNED_ID and PINNED_MATCH.lower() in e["title"].lower()):
+        title = unicodedata.normalize("NFKC", e["title"])
+        if (PINNED_ID and e["id"] == PINNED_ID) or (not PINNED_ID and PINNED_MATCH.search(title)):
             pinned = {k: e[k] for k in ("id", "title", "date", "url")}
             break
     if not pinned and cached and (not PINNED_ID or cached["id"] == PINNED_ID):
