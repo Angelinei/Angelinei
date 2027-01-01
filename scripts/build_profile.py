@@ -234,6 +234,30 @@ BACKGROUND = [
 ]
 
 
+# ---------------------------------------------------------------- open-source arcade
+ARCADE_URL = "https://angelinei.github.io/skillxgames-mini-arcade/"
+
+
+def arcade_card(t, mode):
+    w, h = 1200, 210
+    b = [f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20" fill="{t["panel"]}" stroke="{t["line"]}" stroke-width="2"/>',
+         f'<rect x="34" y="1" width="{w-68}" height="8" rx="4" fill="{t["mint"]}"/>']
+    b.append(f'<rect x="34" y="40" width="134" height="30" rx="6" fill="{t["mint"]}"/>')
+    b.append(text(101, 60, "OPEN SOURCE", 13, "#1B1433", MONO, 800, "middle"))
+    b.append(text(34, 112, "Skillxgames Mini Arcade", 34, t["ink"], SANS, 800))
+    b.append(text(34, 146, "4 tiny browser games for sharp minds · free, no sign-up, MIT", 18, t["muted"]))
+    x = 34
+    for c, a in [("MATH BLITZ", t["mint"]), ("MEMORY GRID", t["violet"]), ("COLOR CLASH", t["pink"]), ("PATTERN HUNTER", t["yellow"])]:
+        cw = 26 + len(c) * 9
+        b.append(f'<rect x="{x}" y="164" width="{cw}" height="28" rx="14" fill="none" stroke="{a}" stroke-width="2"/>')
+        b.append(text(x + cw / 2, 183, c, 12, a, MONO, 700, "middle"))
+        x += cw + 10
+    b.append(f'<rect x="{w - 330}" y="128" width="160" height="48" rx="12" fill="{t["pink"]}"/>')
+    b.append(text(w - 250, 159, "▶ PLAY NOW", 16, "#FFFFFF", MONO, 800, "middle"))
+    b.append(mascot(w - 150, 24, 165))
+    write(f"card-arcade-{mode}.svg", svg(w, h, "".join(b), "Skillxgames Mini Arcade: 4 open-source browser games"))
+
+
 def background(t, mode):
     w, h = 1200, 60 + len(BACKGROUND) * 100
     b = [f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="{t["panel"]}" stroke="{t["line"]}" stroke-width="2"/>']
@@ -559,6 +583,7 @@ def main():
         labels(t, mode)
         whoami(t, mode)
         projects(t, mode)
+        arcade_card(t, mode)
         background(t, mode)
         toolkit(t, mode)
         stats_card(t, mode, stats)
