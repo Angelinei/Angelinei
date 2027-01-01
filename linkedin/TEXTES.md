@@ -20,7 +20,7 @@ When EdTech meets AI. ▶ PRESS START
 
 I build learning products where solid instructional design meets AI, and where learning feels like play.
 
-🎮 Skillxgames: retro arcade edutainment. 299 small games for sharp minds, a community, a feed, records for everything… and a pixel dragon to adopt and keep alive by learning.
+🎮 Skillxgames: retro arcade edutainment. 289 small games for sharp minds, a community, a feed, records for everything… and a pixel dragon to adopt and keep alive by learning.
 
 🎓 Skillxtube: an AI-powered learning ecosystem that turns online content into structured learning paths, built for the international EdTech market.
 
@@ -41,7 +41,7 @@ Quand l'EdTech rencontre l'IA. ▶ PRESS START
 
 Je construis des produits d'apprentissage où l'ingénierie pédagogique rencontre l'IA, et où apprendre ressemble à jouer.
 
-🎮 Skillxgames : de l'edutainment en mode arcade rétro. 299 petits jeux pour esprits affûtés, une communauté, un fil d'actu, des records pour tout… et un dragon en pixels à adopter et à garder en vie en apprenant.
+🎮 Skillxgames : de l'edutainment en mode arcade rétro. 289 petits jeux pour esprits affûtés, une communauté, un fil d'actu, des records pour tout… et un dragon en pixels à adopter et à garder en vie en apprenant.
 
 🎓 Skillxtube : un écosystème d'apprentissage propulsé par l'IA, qui transforme les contenus en ligne en parcours structurés, pensé pour le marché EdTech international.
 
@@ -64,7 +64,7 @@ Pour chaque visuel : **Ajouter une section → Sélection → Ajouter un média*
 
 | Visuel | Titre | Description |
 |---|---|---|
-| `featured-skillxgames-light.png` | Skillxgames: retro arcade edutainment | 299 small games for sharp minds. Play: skillxgames.com |
+| `featured-skillxgames-light.png` | Skillxgames: retro arcade edutainment | 289 small games for sharp minds. Play: skillxgames.com |
 | `featured-skillxtube-light.png` | Skillxtube: AI-powered learning paths | Online content → structured learning paths. skillxtube.com |
 | `featured-consulting-light.png` | Learning design & EdTech consulting | Instructional design, curriculum, assessment, AI. angelinepoitout.com |
 

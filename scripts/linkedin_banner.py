@@ -33,7 +33,7 @@ def banner(t, mode):
 FW, FH = 1200, 627  # LinkedIn "Featured" thumbnail ratio (1.91:1)
 FEATURED = [
     ("skillxgames", "pink", "Skillxgames", "Retro arcade edutainment",
-     ["299 small games for sharp minds", "A community, a feed, records for everything",
+     ["289 small games for sharp minds", "A community, a feed, records for everything",
       "Adopt a pixel dragon, keep it alive by learning"], "skillxgames.com"),
     ("skillxtube", "violet", "Skillxtube", "AI-powered learning ecosystem",
      ["Turns online content into structured learning paths", "Built for the international EdTech market",

@@ -172,7 +172,7 @@ def whoami(t, mode):
         (" ", "Angéline Poitout: founder, learning designer, AI product builder.", t["ink"]),
         (" ", "I turn online content into structured learning, and learning into games.", t["ink"]),
         ("$", "cat now.txt", t["mint"]),
-        (" ", "→ Shipping Skillxgames: 299 small games for sharp minds.", t["ink"]),
+        (" ", "→ Shipping Skillxgames: 289 small games for sharp minds.", t["ink"]),
         (" ", "→ Growing Skillxtube: AI-powered learning paths for the international EdTech market.", t["ink"]),
         ("$", "echo $MOTTO", t["mint"]),
         (" ", "Small games, sharp minds. Learning should feel like play.", t["pink"]),
@@ -192,10 +192,10 @@ def whoami(t, mode):
 # ---------------------------------------------------------------- project cards
 PROJECTS = [
     ("skillxgames", "Skillxgames", "Retro arcade edutainment", [
-        "299 small games for sharp minds",
+        "289 small games for sharp minds",
         "A community, a feed, records for everything",
         "Adopt a pixel dragon, keep it alive by learning",
-    ], ["299 GAMES", "ARCADE", "LIVE"], "pink"),
+    ], ["289 GAMES", "ARCADE", "LIVE"], "pink"),
     ("skillxtube", "Skillxtube", "AI-powered learning ecosystem", [
         "Turns online content into learning paths",
         "Built for the international EdTech market",
